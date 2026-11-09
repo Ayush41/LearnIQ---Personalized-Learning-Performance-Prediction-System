@@ -181,6 +181,8 @@ The preprocessing is bundled with each trained estimator in an sklearn `Pipeline
 
 The soft-voting ensemble is specifically made from Random Forest and Extra Trees. **XGBoost is a separate candidate and is not part of that ensemble.**
 
+Each model notebook also plots a learning curve with training accuracy and stratified cross-validation accuracy at five increasing training-set sizes. The shaded region shows the fold-to-fold variation in cross-validation accuracy, and the dashed line is the majority-class baseline. This helps inspect whether performance improves with more training examples and whether there is a gap between training and validation scores. The curve uses only the training split; the held-out test set remains reserved for the final model metrics. It is therefore more accurate to call this a training/validation learning curve than a repeated train/test curve.
+
 ### XGBoost settings
 
 Notebook 06 currently uses:
@@ -328,6 +330,10 @@ A: The implemented target is `performance_category`, which has four categorical 
 
 **Q: Why use macro-F1 to select a model?**  
 A: The categories have different counts. Macro-F1 computes each class's F1 independently and averages them equally, so performance on smaller categories contributes to selection instead of being overwhelmed by the largest class.
+
+**Q: What does the learning curve show?**
+
+A: It plots training accuracy and stratified cross-validation accuracy as the amount of training data increases. A large persistent gap can indicate overfitting; both curves rising and then leveling off can indicate that more data is no longer helping much under the current model. The held-out test set is not used to draw or tune this curve.
 
 **Q: What is target leakage, and how did you reduce it?**  
 A: Leakage happens when training inputs reveal information derived from the target. I excluded `final_marks`, `passed`, `risk_level`, the student ID, and the target from the model features.
